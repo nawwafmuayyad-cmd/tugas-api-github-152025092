@@ -47,7 +47,7 @@ serta daftar repository publik.
 
 ## Screenshot Hasil Program
 
-![Hasil Program](screenshots/hasil-program.png)
+![Hasil Program](./screenshots/hasil-program.png)
 
 ## Riwayat Commit
 
