@@ -15,3 +15,14 @@ def ambil_user(username):
 
     except requests.exceptions.RequestException:
         return None
+
+
+def tampilkan_profil(data):
+    print("\n===== PROFIL GITHUB =====")
+    print(f"Username       : {data['login']}")
+    print(f"Nama           : {data['name']}")
+    print(f"Public Repos   : {data['public_repos']}")
+    print(f"Followers      : {data['followers']}")
+    print(f"Following      : {data['following']}")
+    print(f"Dibuat Pada    : {data['created_at']}")
+    print("=========================")
