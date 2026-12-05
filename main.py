@@ -41,3 +41,39 @@ def ambil_repo(username):
 
     except requests.exceptions.RequestException:
         return None
+
+
+def main():
+    username = input("Masukkan username GitHub: ")
+
+    # Mengambil data profil pengguna
+    data = ambil_user(username)
+
+    if data is None:
+        print("User GitHub tidak ditemukan.")
+        return
+
+    # Menampilkan profil pengguna
+    tampilkan_profil(data)
+
+    # Mengambil daftar repository
+    repos = ambil_repo(username)
+
+    if repos is None:
+        print("Gagal mengambil daftar repository.")
+        return
+
+    print("\n===== 5 REPOSITORY PERTAMA =====")
+
+    if len(repos) == 0:
+        print("Pengguna belum memiliki repository publik.")
+    else:
+        for i, repo in enumerate(repos[:5], start=1):
+            print(f"\n{i}. Nama       : {repo['name']}")
+            print(f"   Bahasa     : {repo['language']}")
+
+    print("\n===== SELESAI =====")
+
+
+if __name__ == "__main__":
+    main()
